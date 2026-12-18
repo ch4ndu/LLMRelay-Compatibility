@@ -1,7 +1,7 @@
 # Signing and publishing
 
-This is the proposed release format. The first release depends on a compatible
-LLMRelay verifier and an approved signing key.
+Each release contains one signed catalog. Public keys ship with the app.
+Changing the trusted keys requires a new app release.
 
 ## Where each item belongs
 
@@ -9,7 +9,7 @@ LLMRelay verifier and an approved signing key.
 | --- | --- |
 | Signed catalog | GitHub Release asset named `compatibility.signed.json` |
 | Ed25519 signatures | Inside the asset, in `signatures[].sig` |
-| Trusted verification keys | Bundled with LLMRelay, with changes authorized by an existing trust root |
+| Trusted verification keys | Bundled with LLMRelay |
 | Private signing key | Maintainer’s macOS Keychain |
 | Recovery material | Separately protected offline storage |
 
@@ -36,7 +36,7 @@ The following example uses placeholders and cannot authorize an update.
 
 Sign the payload type and exact catalog bytes using the
 [DSSE protocol](https://github.com/dsse-lf/dsse/blob/master/protocol.md).
-The key identifier is only a lookup hint. Verify against the app’s trusted keys
+The key identifier is the lowercase SHA-256 digest of the raw public key. Verify against the app’s trusted keys
 and consume the exact bytes verified. A key supplied by the download cannot
 establish trust.
 
