@@ -1,0 +1,5 @@
+# This checkout holds public documentation. Publish signed files as release assets.
+*
+!/.gitignore
+!/README.md
+!/SIGNING.md
